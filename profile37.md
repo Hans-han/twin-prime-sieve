@@ -1,5 +1,7 @@
 # The missing pair estimate for a gap of 166
 
+> **Earlier checkpoint.** The [revised fixed-weight calculation](tail37.md) supersedes the numerical surplus and the probability threshold below. The [endpoint-band study](bands37.md) addresses a separate family of modified weights.
+
 **Hans Han · 15 December 2026 · Computational research draft**
 
 [Li's 37-shift preprint](https://hexagonmath.org/pdf/2612.01881v1) reports a gap of 168. The only two shifts in its tuple farther apart than 166 are 0 and 168. We recompute the ungated numerical integrals, give a conditional sufficient estimate for this one pair and test a natural class of upper bounds against it. All arithmetic conclusions about primes here assume the original prime comparison and the component estimates specified in [the revised calculation](li_margin.md).

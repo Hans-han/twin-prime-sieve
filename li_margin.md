@@ -1,5 +1,7 @@
 # Reducing the gate costs for the 37-shift profile
 
+> **Earlier checkpoint.** The [revised fixed-weight calculation](tail37.md) supersedes the numerical surplus and the probability threshold below. The [endpoint-band study](bands37.md) addresses a separate family of modified weights.
+
 **Hans Han · Research draft · 15 December 2026**
 
 This is a conditional refinement of Xinrui Li's numerical argument, with the same mother function, gates, prime weights and prices. It addresses the surplus available for an additional endpoint estimate. It gives no such endpoint estimate on its own.
