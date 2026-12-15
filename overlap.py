@@ -166,6 +166,25 @@ def verify_zero(grid, h, r, witness):
             raise ValueError("changed marginal or mixed moment")
 
 
+def restricted_zero(grid, h, r):
+    """Search dense subgrids, leaving sparse outer cells unchanged.
+
+    A successful subgrid change preserves the full data by additivity.
+    A failure on a subgrid implies nothing about feasibility on the grid.
+    """
+    for side in range(r+1, max(map(max, grid))):
+        inner = [u for u in grid if max(u) <= side]
+        part = {u: h[u] for u in inner if u in h}
+        alt, poly = solve(inner, part, r)
+        check(inner, part, r, alt, poly)
+        patch = integral_zero(inner, part, r, alt)
+        if patch is not None:
+            zero = {u: patch.get(u, h.get(u, 0)) for u in grid}
+            verify_zero(grid, h, r, zero)
+            return zero
+    return None
+
+
 def first_order(s, h, start=5):
     grid = domain(s, h)
     r = min(start, max(map(sum, grid)))
@@ -188,6 +207,8 @@ def first_order(s, h, start=5):
     zero = None
     if r > 1:
         zero = integral_zero(grid, h, r-1, get(r-1)[0])
+        if zero is None:
+            zero = restricted_zero(grid, h, r-1)
         if zero is None:
             raise RuntimeError("rational witness found but integer rounding failed")
         verify_zero(grid, h, r-1, zero)
